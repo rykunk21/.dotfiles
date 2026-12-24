@@ -34,7 +34,7 @@ else \
 fi'
 
 alias scandisk='ncdu ~'
-
+alias lg='lazygit'
 # CD to parent directory of file selected with fzf
 alias cdfzf='if [ "$TERM" = "xterm-kitty" ]; then 
   FZF_PREVIEW_COLUMNS=${FZF_PREVIEW_COLUMNS:-80}
