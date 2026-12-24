@@ -1,0 +1,20 @@
+customCommands:
+  - key: 'I'
+    context: 'global'
+    description: 'List GitHub issues'
+    command: 'gh issue list --limit 50 | less -R'
+    output: terminal
+  - key: 'V'
+    context: 'global'
+    description: 'View GitHub issue by number'
+    prompts:
+      - type: 'input'
+        title: 'Issue number'
+        key: 'Num'
+    command: 'gh issue view {{.Form.Num}} --comments | less -R'
+    output: terminal
+  - key: 'B'
+    context: 'global'
+    description: 'Open issues in browser'
+    command: 'gh issue list --web'
+    output: none

@@ -1,0 +1,37 @@
+customCommands:
+  - key: 'I'
+    context: 'global'
+    description: 'View GitHub issue'
+    output: popup
+    outputTitle: 'GitHub issue'
+    command: >-
+      gh issue view {{.Form.IssueNumber}} &&
+      echo && echo '---------- comments ----------' && echo &&
+      gh issue view {{.Form.IssueNumber}} --comments
+    prompts:
+      - type: 'menuFromCommand'
+        title: 'Which issue?'
+        key: 'IssueNumber'
+        command: >-
+          gh issue list --state open --limit 100 --json number,title,state
+          --jq '.[] | "#" + (.number|tostring) + " [" + .state + "] " + .title'
+        filter: '#(?P<number>[0-9]+) \[(?P<state>[A-Z]+)\] (?P<title>.+)'
+        valueFormat: '{{.number}}'
+        labelFormat: '{{"#" | black | bold}}{{.number | white | bold}} {{.state | green}} {{.title | yellow}}'
+      
+  - key: 'O'
+    context: 'global'
+    description: 'Open GitHub issue in browser'
+    output: none
+    command: 'gh issue view {{.Form.IssueNumber}} --web'
+    prompts:
+      - type: 'menuFromCommand'
+        title: 'Which issue?'
+        key: 'IssueNumber'
+        command: >-
+          gh issue list --state open --limit 100 --json number,title,state
+          --jq '.[] | "#" + (.number|tostring) + " [" + .state + "] " + .title'
+        filter: '#(?P<number>[0-9]+) \[(?P<state>[A-Z]+)\] (?P<title>.+)'
+        valueFormat: '{{.number}}'
+        labelFormat: '{{"#" | black | bold}}{{.number | white | bold}} {{.state | green}} {{.title | yellow}}'
+
