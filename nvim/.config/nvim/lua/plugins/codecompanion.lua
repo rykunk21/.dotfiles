@@ -21,7 +21,7 @@ return {
 					return require('codecompanion.adapters').extend('ollama', {
 						env = { url = 'http:/localhost:11434' },
 						schema = {
-							model = { default = 'kimi-k2.6:cloud' },
+							model = { default = 'glm-5.3-flash:cloud' },
 							think = { default = false }
 						},
 					})
