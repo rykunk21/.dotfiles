@@ -24,8 +24,8 @@ return {
 							url = 'http://localhost:11434',
 						},
 						schema = {
-							model = { default = 'kimi-k2.6:cloud' },
-							think = { default = false },
+							model = { default = 'glm-5.3-flash:cloud' },
+							think = { default = false }
 						},
 					})
 				end,

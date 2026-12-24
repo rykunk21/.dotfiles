@@ -50,9 +50,6 @@ fi'
 
 [[ $- != *i* ]] && return
 
-alias ls='ls --color=auto'
-alias lg='lazygit'
-alias grep='grep --color=auto'
 PS1='[\u@\h \W]\$ '
 . "$HOME/.cargo/env"
 
